@@ -21,12 +21,20 @@ public class Main {
 
             MongoCollection<Document> col = db.getCollection("tutorial");
 
+            System.out.println("--- Consulta antes de insertar ---");
+            for (Document doc : col.find()) {
+                System.out.println("Título: " + doc.getString("titulo") + " | Año: " + doc.getInteger("anyo"));
+            }
 
             Document doc = new Document("titulo", "Ejemplo")
                     .append("anyo", 2026)
                     .append("publicado", true);
-
             col.insertOne(doc);
+
+            System.out.println("\n--- Consulta después de insertar ---");
+            for (Document d2 : col.find(new Document("publicado", true))) {
+                System.out.println(d2.toJson());
+            }
 
         } catch (Exception e) {
             System.out.println("Error en la conexión o inserción");
